@@ -29,7 +29,6 @@ def make_loss(z, cfg):
         return lambda_e * lE + lF, (lE, lF)
     return loss_fn
 
-
 def make_optimizer(cfg, steps_per_epoch):
     total_steps = max(1, cfg["epochs"] * steps_per_epoch)
     sched = optax.cosine_decay_schedule(init_value=cfg["lr"], decay_steps=total_steps)
