@@ -40,7 +40,6 @@ def make_force_fn(params, z, cfg, F_std, E_mean=0.0):
         return E_hat * F_std + E_mean, F_hat * F_std
     return force_fn
 
-
 def run_nve(force_fn, pos0, vel0, masses, dt, n_steps):
     masses = jnp.asarray(masses, dtype=pos0.dtype)
     m = masses[:, None]
